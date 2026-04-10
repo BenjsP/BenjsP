@@ -70,6 +70,24 @@ npx netlify dev
 Open http://localhost:5173 (or the Netlify dev port) and sign in with a
 magic-link email.
 
+### 3a. (Optional) Seed sample contacts
+
+Want a network to play with before you've added real contacts? After
+signing in once with your email:
+
+```bash
+export SUPABASE_URL=https://<your-ref>.supabase.co
+export SUPABASE_SERVICE_ROLE_KEY=<service-role-key>   # NOT the anon key
+export SEED_USER_EMAIL=<the email you signed in with>
+npm run seed
+```
+
+This inserts 12 plausible academic/industry contacts so the graph and
+insights views have something to render. The script uses the service-role
+key, so it bypasses RLS — run it only on your own machine. Delete the
+sample rows from the Supabase dashboard (`contacts` table) when you're
+done playing.
+
 ### 4. Deploy
 
 Connect the repo to [Netlify](https://app.netlify.com), set the three env

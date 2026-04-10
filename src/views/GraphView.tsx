@@ -163,7 +163,11 @@ export function GraphView() {
             cooldownTicks={120}
             onNodeClick={(n: any) => setEditing((n as GNode).contact)}
             nodeCanvasObjectMode={() => "after"}
-            nodeCanvasObject={(node: any, ctx, globalScale) => {
+            nodeCanvasObject={(
+              node: any,
+              ctx: CanvasRenderingContext2D,
+              globalScale: number,
+            ) => {
               const n = node as GNode & { x: number; y: number };
               const label = n.name;
               const fontSize = 11 / Math.max(globalScale, 0.8);

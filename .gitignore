@@ -8,3 +8,4 @@ dist-ssr
 .netlify
 .vite
 *.log
+*.tsbuildinfo

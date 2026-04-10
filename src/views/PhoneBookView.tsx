@@ -20,6 +20,7 @@ import {
 } from "../hooks/useContacts";
 import { FilterBar } from "../components/FilterBar";
 import { ContactForm } from "../components/ContactForm";
+import { ContactCard } from "../components/ContactCard";
 
 const col = createColumnHelper<Contact>();
 
@@ -176,7 +177,18 @@ export function PhoneBookView() {
         ) : filtered.length === 0 ? (
           <EmptyState hasAny={contacts.length > 0} />
         ) : (
-          <table className="w-full text-sm border-collapse">
+          <>
+            {/* Mobile: card list. Wide screens: table. */}
+            <div className="md:hidden p-4 space-y-3 pb-24">
+              {table.getRowModel().rows.map((row) => (
+                <ContactCard
+                  key={row.id}
+                  contact={row.original}
+                  onClick={() => setEditing(row.original)}
+                />
+              ))}
+            </div>
+            <table className="hidden md:table w-full text-sm border-collapse">
             <thead>
               {table.getHeaderGroups().map((hg) => (
                 <tr key={hg.id} className="bg-ink-900/80 text-left">
@@ -213,6 +225,7 @@ export function PhoneBookView() {
               ))}
             </tbody>
           </table>
+          </>
         )}
       </div>
 
